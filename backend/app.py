@@ -91,6 +91,26 @@ def update_task(id):
     return jsonify({
         "message": "Task completed"
     })
+    # Edit task
+@app.route('/tasks/edit/<int:id>', methods=['PUT'])
+def edit_task(id):
+
+    data = request.json
+    updated_task = data.get('task')
+
+    conn = get_db_connection()
+
+    conn.execute(
+    'UPDATE tasks SET task = ?, completed = 0 WHERE id = ?',
+    (updated_task, id)
+)
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({
+        "message": "Task updated successfully"
+    })
 
 if __name__ == '__main__':
     app.run(debug=True)
